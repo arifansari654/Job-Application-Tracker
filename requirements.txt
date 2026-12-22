@@ -1,0 +1,8 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+PyMySQL
+cryptography
+python-dotenv
+pytest
+gunicorn
