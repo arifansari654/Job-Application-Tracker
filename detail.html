@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% block body %}
-<h1>{{ item.company }}: {{ item.role }}</h1><p>{{ item.status }}. Applied {{ item.applied_on }}.</p>
-<h2>Interview rounds</h2>
-<ul>{% for r in item.interviews %}<li>{{ r.held_on }}, {{ r.name }}. {{ r.feedback }}</li>{% else %}<li>No rounds yet.</li>{% endfor %}</ul>
-<form method="post" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Round <input name="name" required maxlength="80"></label><label>Date <input type="date" name="held_on" required></label>
-<label>Feedback <textarea name="feedback"></textarea></label><button>Add round</button></form>
-{% endblock %}
