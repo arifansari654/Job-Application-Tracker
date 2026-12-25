@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% block body %}
-<h1>Dashboard</h1><p>{{ total }} applications, {{ rate }}% moved past "Applied".</p>
-{% for s in statuses %}<p>{{ s }}: {{ counts.get(s, 0) }}<br><progress value="{{ counts.get(s, 0) }}" max="{{ total or 1 }}"></progress></p>{% endfor %}
-<h2>Follow-ups due</h2>
-<ul>{% for a in due %}<li><a href="{{ url_for('web.detail', app_id=a.id) }}">{{ a.company }}</a>, {{ a.follow_up }}</li>{% else %}<li>Nothing due.</li>{% endfor %}</ul>
-{% endblock %}
