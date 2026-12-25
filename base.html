@@ -1,6 +1,0 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Application Tracker</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
-<body><header><a href="{{ url_for('index') }}">Job Application Tracker</a>
-{% if g.user %}<a href="{{ url_for('web.dashboard') }}">Dashboard</a><a href="{{ url_for('web.token') }}">API token</a><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Log out {{ g.user.username }}</button></form>{% endif %}</header>
-<main>{% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>
