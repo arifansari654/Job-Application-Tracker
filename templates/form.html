@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ "Edit" if item.id else "Add" }} application</h1>
+<form method="post" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Company <input name="company" value="{{ request.form.get('company', item.company or '') }}" required maxlength="120"></label>
+<label>Role <input name="role" value="{{ request.form.get('role', item.role or '') }}" required maxlength="120"></label>
+<label>Status <select name="status">{% for s in statuses %}<option {% if s == request.form.get('status', item.status) %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+<label>Applied on <input type="date" name="applied_on" value="{{ request.form.get('applied_on', item.applied_on or today) }}" required></label>
+<label>Follow up on <input type="date" name="follow_up" value="{{ request.form.get('follow_up', item.follow_up or '') }}"></label>
+<label>Notes <textarea name="notes" rows="4">{{ request.form.get('notes', item.notes or '') }}</textarea></label>
+<button>Save application</button></form>
+{% endblock %}

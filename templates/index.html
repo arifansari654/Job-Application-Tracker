@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Your applications</h1>
+<form class="row"><input name="q" value="{{ q }}" placeholder="Search company or role" aria-label="Search">
+<select name="status" aria-label="Status"><option value="">All statuses</option>{% for s in statuses %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<button>Search</button></form>
+<p class="row"><a href="{{ url_for('add') }}">Add application</a> <a href="{{ url_for('web.export') }}">Export CSV</a></p>
+{% if items %}<div class="scroll"><table><tr><th>Company</th><th>Role</th><th>Status</th><th>Applied</th><th>Notes</th><th></th></tr>
+{% for a in items %}<tr><td><a href="{{ url_for('web.detail', app_id=a.id) }}">{{ a.company }}</a></td><td>{{ a.role }}</td><td>{{ a.status }}</td><td>{{ a.applied_on }}</td><td>{{ a.notes }}</td>
+<td class="row"><a href="{{ url_for('edit', app_id=a.id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete', app_id=a.id) }}" onsubmit="return confirm('Delete this application?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Delete</button></form></td></tr>{% endfor %}
+</table></div>{% else %}<p>No applications found.</p>{% endif %}
+<p class="row">{% if page.has_prev %}<a href="{{ url_for('index', q=q, status=status, page=page.prev_num) }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="{{ url_for('index', q=q, status=status, page=page.next_num) }}">Next</a>{% endif %}</p>
+{% endblock %}
