@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% block body %}
-<h1>{{ title }}</h1>
-<form method="post" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Username <input name="username" required></label>
-<label>Password <input name="password" type="password" required></label>
-<button>{{ title }}</button></form>
-<p>{% if title == "Log in" %}<a href="{{ url_for('register') }}">Create account</a>{% else %}<a href="{{ url_for('login') }}">Log in</a>{% endif %}</p>
-{% endblock %}
